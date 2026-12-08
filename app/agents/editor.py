@@ -209,9 +209,9 @@ class Editor(Agent):
                      out_path: Path, subtitles: List[Dict[str, Any]],
                      target_duration=None, extra_text: str = "") -> bool:
         """Assemble le montage avec FFmpeg : rapide, 9:16, durée minimale garantie."""
-        width, height = get("agents.editor.resolution", [1080, 1920])
+        width, height = get("agents.editor.resolution", [720, 1280])
         width, height = int(width), int(height)
-        fps = int(get("agents.editor.fps", 30))
+        fps = int(get("agents.editor.fps", 24))
         target = float(clamp_duration(target_duration or 60))
 
         out_dir = out_path.parent
@@ -253,9 +253,7 @@ class Editor(Agent):
         for index, scene in enumerate(items):
             source = out_dir / f"scene_{index}.jpg"
             if not source.exists():
-                seed = f"{scene.get('visual') or 'scene'}-{index}"
-                if not _fetch_scene_image(seed, source):
-                    _gradient_image(source, index, width, height, (scene.get("text") or "")[:30])
+                _gradient_image(source, index, width, height, (scene.get("text") or "")[:30])
             label = scene.get("text") or ""
             if scene.get("speaker"):
                 label = f"{scene['speaker']} : {label}"
@@ -264,12 +262,8 @@ class Editor(Agent):
                 _gradient_image(frame, index, width, height, (scene.get("text") or "")[:30])
             frames.append(frame)
 
-        music_path = out_dir / "music.wav"
-        try:
-            self._build_music(target, music_path)
-        except Exception as exc:
-            logger.warning("musique indisponible: %s", exc)
-            music_path = None
+        # Musique désactivée sur Render (économie CPU/RAM).
+        music_path = None
 
         command = [_ffmpeg_exe(), "-y"]
         for index, scene in enumerate(items):
@@ -286,9 +280,7 @@ class Editor(Agent):
             duration = max(float(scene["duration"]), 0.5)
             filters.append(
                 f"[{index}:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
-                f"crop={width}:{height},"
-                f"zoompan=z='min(zoom+0.0006,1.10)':x='iw/2-(iw/zoom/2)':"
-                f"y='ih/2-(ih/zoom/2)':d=1:fps={fps}:s={width}x{height},setsar=1[v{index}]")
+                f"crop={width}:{height},setsar=1[v{index}]")
         filters.append("".join(f"[v{i}]" for i in range(len(items)))
                        + f"concat=n={len(items)}:v=1:a=0[vout]")
         filters.append(f"[{voice_index}:a]apad=whole_dur={target:.3f}[va]")
@@ -301,8 +293,8 @@ class Editor(Agent):
 
         command += ["-filter_complex", ";".join(filters), "-map", "[vout]", "-map", "[aout]",
                     "-t", f"{target:.3f}", "-r", str(fps), "-c:v", "libx264",
-                    "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-movflags", "+faststart", str(out_path)]
+                    "-preset", "ultrafast", "-crf", "28", "-pix_fmt", "yuv420p",
+                    "-threads", "1", "-c:a", "aac", "-movflags", "+faststart", str(out_path)]
         try:
             result = subprocess.run(command, capture_output=True, text=True)
         except Exception as exc:
@@ -328,13 +320,15 @@ class Editor(Agent):
                 "speaker": raw.get("speaker") or "",
                 "image_path": raw.get("image_path"),
             })
+        scenes = scenes[:8]
         if not scenes and script.get("full_text"):
             sentences = [s for s in re.split(r"(?<=[.!?])\s+", script["full_text"]) if s.strip()]
             scenes = [{"text": s, "visual": "technology", "duration": None, "speaker": ""}
-                      for s in sentences[:24]]
+                      for s in sentences[:8]]
         if not scenes:
             scenes = [{"text": "Bienvenue", "visual": "technology", "duration": None,
                        "speaker": ""}]
+        scenes = scenes[:8]
         return scenes
 
     @staticmethod
