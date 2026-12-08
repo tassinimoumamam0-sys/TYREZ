@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Connexions — AutoStudio{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Connexions</h1>
+<p class="text-gray-400 mb-4">Connectez vos comptes et renseignez vos clés API (gratuites).</p>
+{% for platform in ['youtube','tiktok','facebook'] %}
+{% if platform == 'youtube' %}
+<div class="mb-2"><a href="/auth/youtube/start?project_id={{ project.id }}" class="inline-block bg-red-600 hover:bg-red-700 px-4 py-2 rounded font-semibold text-sm">🔗 Connecter YouTube (OAuth)</a></div>
+{% elif platform == 'tiktok' %}
+<div class="mb-2"><a href="/auth/tiktok/start?project_id={{ project.id }}" class="inline-block bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded font-semibold text-sm">🔗 Connecter TikTok (OAuth)</a></div>
+{% elif platform == 'facebook' %}
+<div class="mb-2"><a href="/auth/facebook/start?project_id={{ project.id }}" class="inline-block bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded font-semibold text-sm">🔗 Connecter Facebook (OAuth)</a></div>
+{% endif %}
+{% set c = connections|selectattr('platform','equalto',platform)|list|first %}
+<div class="card p-5 mb-4">
+  <h3 class="font-bold mb-3">{{ platform|capitalize }}</h3>
+  <form method="post" action="/projects/{{ project.id }}/connections" class="space-y-3">
+    <input type="hidden" name="platform" value="{{ platform }}">
+    <input name="handle" placeholder="Handle / chaîne" value="{{ c.handle if c else '' }}" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+    <input name="oauth_token" placeholder="Access token (OAuth) — laisser vide pour conserver" value="" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+    <input name="refresh_token" placeholder="Refresh token — laisser vide pour conserver" value="" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="self_only" value="true" {% if not c or c.self_only %}checked{% endif %}> Mode brouillon/privé (app non auditée)</label>
+    <button class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded font-semibold">Enregistrer</button>
+  </form>
+</div>
+{% endfor %}
+<div class="card p-5 mt-6">
+  <h3 class="font-bold mb-2">Clés API (dans .env)</h3>
+  <p class="text-sm text-gray-400">Renseignez GROQ_API_KEY, OPENROUTER_API_KEY, YOUTUBE_API_KEY, TIKTOK_ACCESS_TOKEN dans le fichier .env puis redémarrez l'app.</p>
+</div>
+{% endblock %}

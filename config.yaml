@@ -1,0 +1,96 @@
+# AutoStudio — configuration
+# Cadence, LLM, agents. Les secrets vont dans .env.
+
+app:
+  name: AutoStudio
+  host: 127.0.0.1
+  port: 3000
+  # Durée minimale stricte d'une vidéo (secondes)
+  min_video_seconds: 50
+  db_url: sqlite:///./data/autostudio.db
+  data_dir: ./data
+  log_level: INFO
+
+cadence:
+  # Valeurs par défaut uniquement : chaque projet surcharge tout via ses réglages.
+  # 0 = illimité côté application (aucun plafond d'application n'est appliqué).
+  videos_per_day: 0
+  platforms: [youtube, tiktok]
+  # répartition équilibrée sur la journée (heures locales)
+  schedule_hours: [9, 11, 14, 17, 20]
+  min_format_diversity: 2     # pas 2 vidéos identiques consécutives
+  retention_stop_threshold: 0.35   # arrêt si rétention moyenne < 35%
+  platform_warning_stop: true
+
+llm:
+  # Ordre de priorité des fournisseurs
+  providers:
+    - name: local
+      base_url: http://localhost:1234/v1
+      api_key: ""              # pas de clé
+      model: local-model
+      timeout: 5
+      priority: 1
+    - name: groq
+      base_url: https://api.groq.com/openai/v1
+      api_key_env: GROQ_API_KEY
+      model: openai/gpt-oss-20b
+      timeout: 30
+      priority: 2
+    - name: openrouter
+      base_url: https://openrouter.ai/api/v1
+      api_key_env: OPENROUTER_API_KEY
+      model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+      timeout: 45
+      priority: 3
+      free_only: true
+  # cache des réponses
+  cache:
+    enabled: true
+    ttl_seconds: 86400
+    path: ./data/llm_cache.db
+  # bascule
+  max_retries_per_provider: 2
+  backoff_seconds: 2
+
+director:
+  max_iterations: 2           # validation / correction par étape
+
+agents:
+  trend_scout:
+    youtube_region: FR
+    youtube_max_results: 25
+  strategist:
+    ab_test_variants: 3
+  scriptwriter:
+    hook_seconds: 3
+  avatar:
+    sd_model: runwayml/stable-diffusion-v1-5
+    use_lora: false
+    reference_image: null
+  voice:
+    engine: edge-tts            # ou piper
+    voice_id: fr-FR-DeniseNeural
+  editor:
+    resolution: [1080, 1920]
+    fps: 30
+    subtitle_style: dynamic
+  seo:
+    title_max_length: 100
+    hashtag_count: 8
+  compliance:
+    add_ai_label: true
+  publisher:
+    youtube_quota_daily: 0
+    tiktok_self_only_default: true
+  analyst:
+    refresh_interval_hours: 6
+
+brand:
+  # Mode Marque : identité client
+  name: ""
+  tone: "dynamique et inspirant"
+  colors: ["#FF6B35", "#1A1A2E"]
+  products: []
+  audience: "18-34 ans, passionnés de tech"
+  avatar_name: "Mascotte"

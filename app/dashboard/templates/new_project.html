@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% block title %}Nouveau projet — AutoStudio{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Nouveau projet</h1>
+<form method="post" action="/projects/new" class="card p-6 space-y-4 max-w-2xl">
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Nom du projet</label>
+    <input name="name" required class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Mode</label>
+    <select name="mode" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+      <option value="influencer">Influenceur IA réaliste &amp; vie construite</option>
+      <option value="drama">Drama / Histoires multi-personnages</option>
+    </select>
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Niche</label>
+    <input name="niche" placeholder="ex: tech, fitness, cuisine" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Marque (mode influenceur / marque)</label>
+    <input name="brand_name" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Ton</label>
+    <input name="tone" placeholder="dynamique et inspirant" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Couleurs (virgule)</label>
+    <input name="colors" placeholder="#FF6B35, #1A1A2E" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Produits (virgule)</label>
+    <input name="products" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Public cible</label>
+    <input name="audience" placeholder="18-34 ans" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Nom de l'avatar / personnage principal</label>
+    <input name="avatar_name" value="Mascotte" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Durée vidéo (secondes, minimum 50)</label>
+    <input name="video_duration" type="number" min="50" max="600" value="60" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <label class="flex items-center gap-2 text-sm">
+    <input type="checkbox" name="continuous_generation" value="true">
+    Génération continue / en lot (illimité côté app)
+  </label>
+  <p class="text-xs text-gray-500">Les quotas externes gratuits (LLM, réseaux sociaux) et les ressources locales (CPU, disque) restent les seules limites.</p>
+  <button class="bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded font-semibold">Créer</button>
+</form>
+{% endblock %}

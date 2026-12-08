@@ -1,0 +1,41 @@
+INFO:     Started server process [22564]
+INFO:     Waiting for application startup.
+2026-12-08 07:31:00,752 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,753 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,753 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,754 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,754 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,759 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,760 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,760 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,761 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,762 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,762 INFO apscheduler.scheduler: Scheduler started
+2026-12-08 07:31:00,765 INFO app.pipeline.tasks: Scheduler démarré: [9, 11, 14, 17, 20]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:3000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63153 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54359 - "POST /api/projects/4/run HTTP/1.1" 202 Accepted
+2026-12-08 07:31:18,764 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-08 07:31:19,899 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-08 07:31:39,520 WARNING app.agents.trend_scout: pytrends erreur: HTTPSConnectionPool(host='trends.google.com', port=443): Max retries exceeded with url: /trends/explore/?geo=FR (Caused by ConnectTimeoutError(<HTTPSConnection(host='trends.google.com', port=443) at 0x1e7e9e40ad0>, 'Connection to trends.google.com timed out. (connect timeout=2)'))
+2026-12-08 07:32:07,508 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:32:07,523 INFO app.llm.router: LLM ok via groq (quota=1)
+2026-12-08 07:32:07,523 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-08 07:32:07,524 INFO app.agents.director: === Étape: strategist ===
+2026-12-08 07:32:10,705 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:32:10,714 INFO app.llm.router: LLM ok via groq (quota=2)
+2026-12-08 07:32:10,714 WARNING app.agents.strategist: Calendrier LLM illisible: Expecting value: line 1 column 1 (char 0)
+2026-12-08 07:32:10,715 INFO app.agents.director: Étape strategist validée (iter 1): 1 entrées
+2026-12-08 07:32:10,715 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-08 07:32:10,716 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-08 07:32:10,716 INFO app.agents.director: === Étape: art_director ===
+2026-12-08 07:32:10,718 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-08 07:32:10,879 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-08 07:32:10,880 INFO app.agents.director: === Étape: voice ===
+INFO:     127.0.0.1:53715 - "GET /api/tasks/2 HTTP/1.1" 200 OK
+2026-12-08 07:34:05,422 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-08 07:34:05,422 INFO app.agents.director: === Étape: editor ===
+INFO:     127.0.0.1:53037 - "GET /api/tasks/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51436 - "GET /api/tasks/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63381 - "GET /api/tasks/2 HTTP/1.1" 200 OK

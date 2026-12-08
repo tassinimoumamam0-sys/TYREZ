@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Statistiques — AutoStudio{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Statistiques</h1>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <div class="card p-4"><div class="text-gray-400 text-sm">Vidéos</div><div class="text-3xl font-bold">{{ videos|length }}</div></div>
+  <div class="card p-4"><div class="text-gray-400 text-sm">Publiées</div><div class="text-3xl font-bold">{{ videos|selectattr('status','equalto','published')|list|length }}</div></div>
+  <div class="card p-4"><div class="text-gray-400 text-sm">Vues totales</div><div class="text-3xl font-bold">{{ videos|sum(attribute='metrics.views') if false else 0 }}</div></div>
+</div>
+<div class="card p-4">
+  <h3 class="font-bold mb-3">Détail</h3>
+  <table class="w-full text-sm">
+    <thead><tr class="text-gray-400"><th class="text-left py-2">Titre</th><th>Statut</th><th>Vues</th><th>Rétention</th></tr></thead>
+    <tbody>
+    {% for v in videos %}
+      <tr class="border-t border-gray-800">
+        <td class="py-2">{{ v.title or 'Sans titre' }}</td>
+        <td>{{ v.status }}</td>
+        <td>{{ (v.metrics or {}).get('views',0) }}</td>
+        <td>{{ (v.metrics or {}).get('retention',0) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

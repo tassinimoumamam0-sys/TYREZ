@@ -1,0 +1,713 @@
+2026-12-07 23:30:02,871 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:30:02,873 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:30:02,873 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:30:02,874 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:30:02,875 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:30:02,879 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:30:02,881 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:30:02,882 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:30:02,883 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:30:02,884 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:30:02,884 INFO apscheduler.scheduler: Scheduler started
+2026-12-07 23:30:02,944 INFO app.pipeline.tasks: Scheduler démarré: [9, 11, 14, 17, 20]
+2026-12-07 23:30:11,042 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-07 23:30:14,983 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-07 23:30:27,186 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:30:27,215 INFO app.llm.router: LLM ok via groq (quota=1)
+2026-12-07 23:30:27,216 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-07 23:30:27,216 INFO app.agents.director: === Étape: strategist ===
+2026-12-07 23:30:29,250 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:30:29,257 INFO app.llm.router: LLM ok via groq (quota=2)
+2026-12-07 23:30:29,257 INFO app.agents.director: Étape strategist validée (iter 1): 2 entrées
+2026-12-07 23:30:29,257 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-07 23:30:31,360 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:30:31,368 INFO app.llm.router: LLM ok via groq (quota=3)
+2026-12-07 23:30:31,369 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-07 23:30:31,369 INFO app.agents.director: === Étape: art_director ===
+2026-12-07 23:30:31,373 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-07 23:30:31,597 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-07 23:30:31,597 INFO app.agents.director: === Étape: voice ===
+2026-12-07 23:30:35,092 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-07 23:30:35,092 INFO app.agents.director: === Étape: editor ===
+2026-12-07 23:31:11,685 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/revision/main "HTTP/1.1 200 OK"
+2026-12-07 23:31:21,100 WARNING app.agents.editor: whisper indisponible: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-07 23:35:15,857 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-07 23:35:15,928 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-07 23:35:19,463 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-07 23:35:19,464 INFO app.agents.director: === Étape: strategist ===
+2026-12-07 23:35:21,885 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:35:21,962 INFO app.llm.router: LLM ok via groq (quota=4)
+2026-12-07 23:35:21,962 INFO app.agents.director: Étape strategist validée (iter 1): 2 entrées
+2026-12-07 23:35:21,963 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-07 23:35:24,204 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:35:24,214 INFO app.llm.router: LLM ok via groq (quota=5)
+2026-12-07 23:35:24,217 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-07 23:35:24,217 INFO app.agents.director: === Étape: art_director ===
+2026-12-07 23:35:24,224 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-07 23:35:24,273 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-07 23:35:24,274 INFO app.agents.director: === Étape: voice ===
+2026-12-07 23:35:30,301 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-07 23:35:30,302 INFO app.agents.director: === Étape: editor ===
+2026-12-07 23:36:22,811 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/revision/main "HTTP/1.1 200 OK"
+2026-12-07 23:36:51,360 WARNING app.agents.editor: whisper indisponible: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-07 23:44:20,235 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-07 23:44:20,294 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-07 23:44:28,956 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:44:28,994 INFO app.llm.router: LLM ok via groq (quota=6)
+2026-12-07 23:44:28,994 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-07 23:44:28,994 INFO app.agents.director: === Étape: strategist ===
+2026-12-07 23:44:31,380 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:44:31,407 INFO app.llm.router: LLM ok via groq (quota=7)
+2026-12-07 23:44:31,407 INFO app.agents.director: Étape strategist validée (iter 1): 2 entrées
+2026-12-07 23:44:31,408 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-07 23:44:33,727 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:44:33,761 INFO app.llm.router: LLM ok via groq (quota=8)
+2026-12-07 23:44:33,765 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-07 23:44:33,766 INFO app.agents.director: === Étape: art_director ===
+2026-12-07 23:44:33,789 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-07 23:44:34,589 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-07 23:44:34,590 INFO app.agents.director: === Étape: voice ===
+2026-12-07 23:44:40,572 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-07 23:44:40,572 INFO app.agents.director: === Étape: editor ===
+2026-12-07 23:46:26,345 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-base/revision/main "HTTP/1.1 200 OK"
+2026-12-07 23:47:40,470 WARNING app.agents.editor: whisper indisponible: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-07 23:49:41,676 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:49:41,677 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:49:41,679 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:49:41,680 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:49:41,680 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 23:49:41,711 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:49:41,712 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:49:41,712 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:49:41,713 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:49:41,713 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-07 23:49:41,714 INFO apscheduler.scheduler: Scheduler started
+2026-12-07 23:49:41,827 INFO app.pipeline.tasks: Scheduler démarré: [9, 11, 14, 17, 20]
+2026-12-07 23:50:16,597 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-07 23:50:20,442 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-07 23:50:28,204 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-07 23:50:28,204 INFO app.agents.director: === Étape: strategist ===
+2026-12-07 23:50:28,206 INFO app.agents.director: Étape strategist validée (iter 1): 2 entrées
+2026-12-07 23:50:28,207 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-07 23:50:32,051 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:50:32,074 INFO app.llm.router: LLM ok via groq (quota=1)
+2026-12-07 23:50:32,075 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-07 23:50:32,075 INFO app.agents.director: === Étape: art_director ===
+2026-12-07 23:50:32,077 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-07 23:50:32,292 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-07 23:50:32,293 INFO app.agents.director: === Étape: voice ===
+2026-12-07 23:50:41,424 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-07 23:50:41,425 INFO app.agents.director: === Étape: editor ===
+2026-12-08 00:30:36,056 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:30:44,976 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:30:45,328 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:30:50,859 ERROR app.main: Unhandled exception on POST /api/videos/2/validate
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 384, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\CVBJ\Downloads\PROJET IMMERSION\app\main.py", line 449, in validate_video
+    return JSONResponse({"ok": True, "status": v.status})
+                                               ^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\attributes.py", line 572, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1071, in get
+    value = self._fire_loader_callables(state, key, passive)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1101, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\state.py", line 833, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\loading.py", line 1652, in _load_scalar_attributes
+    raise orm_exc.DetachedInstanceError(
+    ...<2 lines>...
+    )
+sqlalchemy.orm.exc.DetachedInstanceError: Instance <Video at 0x255000836b0> is not bound to a Session; attribute refresh operation cannot proceed (Background on this error at: https://sqlalche.me/e/21/bhk3)
+2026-12-08 00:31:05,898 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:31:06,049 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:32:46,910 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:35:08,352 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:35:09,248 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 00:35:13,284 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-08 00:35:14,460 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-08 00:35:22,361 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-08 00:35:22,362 INFO app.agents.director: === Étape: strategist ===
+2026-12-08 00:35:22,366 INFO app.agents.director: Étape strategist validée (iter 1): 2 entrées
+2026-12-08 00:35:22,367 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-08 00:35:22,372 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-08 00:35:22,373 INFO app.agents.director: === Étape: art_director ===
+2026-12-08 00:35:22,384 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-08 00:35:22,718 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-08 00:35:22,718 INFO app.agents.director: === Étape: voice ===
+2026-12-08 00:35:28,985 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-08 00:35:28,986 INFO app.agents.director: === Étape: editor ===
+2026-12-08 05:32:21,503 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:32:22,036 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:34:09,084 ERROR app.agents.director: Agent editor erreur: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'finalTEMP_MPY_wvf_snd.mp4'
+2026-12-08 05:34:09,381 WARNING app.agents.director: Étape editor refusée (iter 1): montage échoué
+2026-12-08 05:34:40,005 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:34:40,063 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:34:45,629 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:35:00,162 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:35:12,562 ERROR app.main: Unhandled exception on POST /api/videos/1/validate
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\routing.py", line 384, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\CVBJ\Downloads\PROJET IMMERSION\app\main.py", line 449, in validate_video
+    return JSONResponse({"ok": True, "status": v.status})
+                                               ^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\attributes.py", line 572, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1071, in get
+    value = self._fire_loader_callables(state, key, passive)
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1101, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\state.py", line 833, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\orm\loading.py", line 1652, in _load_scalar_attributes
+    raise orm_exc.DetachedInstanceError(
+    ...<2 lines>...
+    )
+sqlalchemy.orm.exc.DetachedInstanceError: Instance <Video at 0x25500c4db70> is not bound to a Session; attribute refresh operation cannot proceed (Background on this error at: https://sqlalche.me/e/21/bhk3)
+2026-12-08 05:35:18,263 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:35:18,290 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:35:18,424 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:35:48,938 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:35:49,004 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:35:53,728 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CVBJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+2026-12-08 05:39:04,418 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-08 05:39:04,506 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-08 05:39:16,235 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 05:39:16,318 INFO app.llm.router: LLM ok via groq (quota=1)
+2026-12-08 05:39:16,319 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-08 05:39:16,320 INFO app.agents.director: === Étape: strategist ===
+2026-12-08 05:39:18,632 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 05:39:18,645 INFO app.llm.router: LLM ok via groq (quota=2)
+2026-12-08 05:39:18,647 WARNING app.agents.strategist: LLM stratège indisponible: Expecting value: line 1 column 1 (char 0)
+2026-12-08 05:39:18,671 INFO app.agents.director: Étape strategist validée (iter 1): 2 entrées
+2026-12-08 05:39:18,672 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-08 05:39:21,223 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 05:39:21,234 INFO app.llm.router: LLM ok via groq (quota=3)
+2026-12-08 05:39:21,237 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-08 05:39:21,237 INFO app.agents.director: === Étape: art_director ===
+2026-12-08 05:39:21,254 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-08 05:39:21,324 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-08 05:39:21,326 INFO app.agents.director: === Étape: voice ===
+2026-12-08 05:39:27,377 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-08 05:39:27,378 INFO app.agents.director: === Étape: editor ===
+2026-12-08 05:44:12,751 ERROR app.agents.director: Agent editor erreur: Unable to allocate 15.8 MiB for an array with shape (1920, 1080) and data type float64
+2026-12-08 05:44:13,316 WARNING app.agents.director: Étape editor refusée (iter 1): montage échoué
+2026-12-08 05:44:19,816 ERROR app.agents.director: Agent editor erreur: 
+2026-12-08 05:44:20,144 WARNING app.agents.director: Étape editor refusée (iter 2): montage échoué
+2026-12-08 05:44:20,150 ERROR app.main: Pipeline échoué
+Traceback (most recent call last):
+  File "C:\Users\CVBJ\Downloads\PROJET IMMERSION\app\main.py", line 536, in run_automation
+    state = run_full_pipeline(client_id=None, niche=niche, platforms=platforms,
+                            account={"self_only": self_only, "refresh_token": refresh_token,
+                                     "video_duration": video_duration},
+                            duration_seconds=video_duration)
+  File "C:\Users\CVBJ\Downloads\PROJET IMMERSION\app\pipeline\orchestrator.py", line 64, in run_full_pipeline
+    state = director.run_pipeline({"client": ctx.get("client", {}), "client_id": client_id,
+                                  "niche": niche or ctx.get("client", {}).get("niche", ""),
+                                  "platforms": platforms,
+                                  "account": account or {},
+                                  "duration_seconds": duration_seconds if duration_seconds is not None else (account or {}).get("video_duration", 60)})
+  File "C:\Users\CVBJ\Downloads\PROJET IMMERSION\app\agents\director.py", line 52, in run_pipeline
+    raise RuntimeError(f"Étape '{name}' non validée après {MAX_ITERS} itérations: {last_err}")
+RuntimeError: Étape 'editor' non validée après 2 itérations: montage échoué
+2026-12-08 05:44:23,125 ERROR app.agents.director: Agent editor erreur: Unable to allocate 15.8 MiB for an array with shape (1920, 1080) and data type float64
+2026-12-08 05:44:23,313 WARNING app.agents.director: Étape editor refusée (iter 1): montage échoué
+2026-12-08 06:59:47,787 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 06:59:47,788 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 06:59:47,789 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 06:59:47,789 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 06:59:47,789 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 06:59:47,794 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 06:59:47,794 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 06:59:47,794 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 06:59:47,794 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 06:59:47,795 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 06:59:47,795 INFO apscheduler.scheduler: Scheduler started
+2026-12-08 06:59:47,810 INFO app.pipeline.tasks: Scheduler démarré: [9, 11, 14, 17, 20]
+2026-12-08 07:00:42,099 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-08 07:00:43,792 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-08 07:00:57,028 WARNING app.agents.trend_scout: pytrends erreur: The request failed: Google returned a response with code 429
+2026-12-08 07:01:01,292 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:01:01,309 INFO app.llm.router: LLM ok via groq (quota=1)
+2026-12-08 07:01:01,309 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-08 07:01:01,309 INFO app.agents.director: === Étape: strategist ===
+2026-12-08 07:01:03,567 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:01:03,575 INFO app.llm.router: LLM ok via groq (quota=2)
+2026-12-08 07:01:03,575 WARNING app.agents.strategist: Calendrier LLM illisible: Expecting value: line 1 column 1 (char 0)
+2026-12-08 07:01:03,576 INFO app.agents.director: Étape strategist validée (iter 1): 1 entrées
+2026-12-08 07:01:03,576 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-08 07:01:03,578 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-08 07:01:03,578 INFO app.agents.director: === Étape: art_director ===
+2026-12-08 07:01:03,580 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-08 07:01:05,464 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:01:05,473 INFO app.llm.router: LLM ok via groq (quota=3)
+2026-12-08 07:01:05,473 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-08 07:01:05,474 INFO app.agents.director: === Étape: voice ===
+2026-12-08 07:03:18,385 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-08 07:03:18,386 INFO app.agents.director: === Étape: editor ===
+2026-12-08 07:31:00,752 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,753 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,753 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,754 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,754 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-08 07:31:00,759 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,760 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,760 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,761 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,762 INFO apscheduler.scheduler: Added job "run_scheduled_batch" to job store "default"
+2026-12-08 07:31:00,762 INFO apscheduler.scheduler: Scheduler started
+2026-12-08 07:31:00,765 INFO app.pipeline.tasks: Scheduler démarré: [9, 11, 14, 17, 20]
+2026-12-08 07:31:18,764 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-08 07:31:19,899 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-08 07:31:39,520 WARNING app.agents.trend_scout: pytrends erreur: HTTPSConnectionPool(host='trends.google.com', port=443): Max retries exceeded with url: /trends/explore/?geo=FR (Caused by ConnectTimeoutError(<HTTPSConnection(host='trends.google.com', port=443) at 0x1e7e9e40ad0>, 'Connection to trends.google.com timed out. (connect timeout=2)'))
+2026-12-08 07:32:07,508 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:32:07,523 INFO app.llm.router: LLM ok via groq (quota=1)
+2026-12-08 07:32:07,523 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-08 07:32:07,524 INFO app.agents.director: === Étape: strategist ===
+2026-12-08 07:32:10,705 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:32:10,714 INFO app.llm.router: LLM ok via groq (quota=2)
+2026-12-08 07:32:10,714 WARNING app.agents.strategist: Calendrier LLM illisible: Expecting value: line 1 column 1 (char 0)
+2026-12-08 07:32:10,715 INFO app.agents.director: Étape strategist validée (iter 1): 1 entrées
+2026-12-08 07:32:10,715 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-08 07:32:10,716 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-08 07:32:10,716 INFO app.agents.director: === Étape: art_director ===
+2026-12-08 07:32:10,718 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-08 07:32:10,879 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-08 07:32:10,880 INFO app.agents.director: === Étape: voice ===
+2026-12-08 07:34:05,422 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-08 07:34:05,422 INFO app.agents.director: === Étape: editor ===
+2026-12-08 14:08:37,510 INFO httpx2: HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-08 14:08:37,523 INFO httpx2: HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-08 14:08:37,635 INFO httpx2: HTTP Request: GET http://testserver/login "HTTP/1.1 200 OK"
+2026-12-08 14:08:37,647 INFO httpx2: HTTP Request: GET http://testserver/ "HTTP/1.1 303 See Other"
+2026-12-08 14:08:37,659 INFO httpx2: HTTP Request: GET http://testserver/login "HTTP/1.1 200 OK"
+2026-12-08 14:08:37,673 INFO httpx2: HTTP Request: POST http://testserver/api/projects/1/run "HTTP/1.1 401 Unauthorized"
+2026-12-08 14:08:37,686 INFO httpx2: HTTP Request: GET http://testserver/api/videos/1/file "HTTP/1.1 401 Unauthorized"
+2026-12-08 14:08:49,975 INFO httpx2: HTTP Request: POST http://testserver/register "HTTP/1.1 200 OK"
+2026-12-08 14:08:49,990 INFO httpx2: HTTP Request: POST http://testserver/projects/new "HTTP/1.1 303 See Other"
+2026-12-08 14:08:50,005 INFO httpx2: HTTP Request: GET http://testserver/login "HTTP/1.1 200 OK"
+2026-12-08 14:08:59,768 INFO httpx2: HTTP Request: POST http://testserver/register "HTTP/1.1 303 See Other"
+2026-12-08 14:08:59,810 INFO httpx2: HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-08 14:09:08,652 INFO httpx2: HTTP Request: POST http://testserver/register "HTTP/1.1 303 See Other"
+2026-12-08 14:09:08,683 INFO httpx2: HTTP Request: POST http://testserver/projects/new "HTTP/1.1 303 See Other"
+2026-12-08 14:09:08,711 INFO httpx2: HTTP Request: POST http://testserver/api/projects/5/run "HTTP/1.1 202 Accepted"
+2026-12-08 14:09:10,741 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:11,053 INFO app.agents.director: === Étape: trend_scout ===
+2026-12-08 14:09:11,944 INFO googleapiclient.discovery_cache: file_cache is only supported with oauth2client<4.0.0
+2026-12-08 14:09:12,756 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:14,773 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:16,789 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:18,803 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:20,817 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:22,831 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:23,988 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:09:24,008 INFO app.llm.router: LLM ok via groq (quota=1)
+2026-12-08 14:09:24,008 INFO app.agents.director: Étape trend_scout validée (iter 1): 5 sujets
+2026-12-08 14:09:24,008 INFO app.agents.director: === Étape: strategist ===
+2026-12-08 14:09:24,845 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:26,206 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:09:26,212 INFO app.llm.router: LLM ok via groq (quota=2)
+2026-12-08 14:09:26,213 WARNING app.agents.strategist: Calendrier LLM illisible: Expecting value: line 1 column 1 (char 0)
+2026-12-08 14:09:26,213 INFO app.agents.director: Étape strategist validée (iter 1): 2 entrées
+2026-12-08 14:09:26,214 INFO app.agents.director: === Étape: scriptwriter ===
+2026-12-08 14:09:26,860 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:28,590 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:09:28,598 INFO app.llm.router: LLM ok via groq (quota=3)
+2026-12-08 14:09:28,598 INFO app.agents.scriptwriter: Script LLM trop court (0 scènes) — repli local
+2026-12-08 14:09:28,599 INFO app.agents.director: Étape scriptwriter validée (iter 1): script ok
+2026-12-08 14:09:28,599 INFO app.agents.director: === Étape: art_director ===
+2026-12-08 14:09:28,601 INFO app.agents.art_director: SD local indisponible (No module named 'torch') — avatar placeholder
+2026-12-08 14:09:28,880 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:30,138 INFO httpx2: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:09:30,146 INFO app.llm.router: LLM ok via groq (quota=4)
+2026-12-08 14:09:30,147 INFO app.agents.director: Étape art_director validée (iter 1): avatar ok
+2026-12-08 14:09:30,147 INFO app.agents.director: === Étape: voice ===
+2026-12-08 14:09:30,893 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:32,905 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:35,117 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:37,142 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:39,312 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:41,933 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:43,954 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:45,972 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:47,997 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:50,012 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:52,028 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:54,042 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:56,055 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:09:58,069 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:00,110 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:02,134 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:04,152 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:06,166 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:08,201 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:10,216 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:12,235 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:14,252 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:16,265 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:18,297 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:20,461 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:22,477 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:24,492 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:26,505 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:28,434 INFO app.agents.director: Étape voice validée (iter 1): voix ok
+2026-12-08 14:10:28,435 INFO app.agents.director: === Étape: editor ===
+2026-12-08 14:10:28,517 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:30,529 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:32,547 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:34,565 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:36,580 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:38,597 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:40,614 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:42,628 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:44,646 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:46,662 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:48,686 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:50,700 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:52,838 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:54,852 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:56,875 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:10:58,888 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:00,905 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:02,918 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:04,931 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:06,949 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:08,962 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:10,975 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:13,266 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:15,286 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:17,302 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:19,317 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:21,338 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:23,442 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:25,462 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:27,481 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:29,499 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:31,513 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:33,842 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:35,858 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:37,873 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:39,887 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:41,900 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:43,919 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:45,934 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:47,955 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:49,969 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:51,984 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:53,999 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:56,017 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:11:58,053 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:12:00,073 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:12:02,089 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:12:04,103 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:12:06,116 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:12:08,132 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:12:10,145 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"
+2026-12-08 14:12:12,161 INFO httpx2: HTTP Request: GET http://testserver/api/tasks/3 "HTTP/1.1 200 OK"

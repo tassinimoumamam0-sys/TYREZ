@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Avatar — AutoStudio{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Avatar / Mascotte</h1>
+<button onclick="gen()" class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded font-semibold mb-4">🎨 Générer l'avatar</button>
+<div id="msg" class="text-sm text-gray-300 mb-4"></div>
+{% if avatar %}
+<div class="card p-5">
+  <h3 class="font-bold mb-2">{{ avatar.name }}</h3>
+  {% if avatar.reference_image %}<img src="/static/placeholder.png" alt="avatar" class="w-48 rounded mb-3" onerror="this.style.display='none'">{% endif %}
+  <pre class="whitespace-pre-wrap text-sm text-gray-300">{{ avatar.persona }}</pre>
+</div>
+{% else %}
+<p class="text-gray-400">Aucun avatar généré.</p>
+{% endif %}
+<script>
+async function gen(){
+  document.getElementById('msg').textContent='Génération en cours…';
+  const r=await fetch('/api/projects/{{ project.id }}/avatar/generate',{method:'POST'});
+  const j=await r.json();
+  document.getElementById('msg').textContent=j.ok?'Avatar généré':'Erreur';
+  if(j.ok) location.reload();
+}
+</script>
+{% endblock %}

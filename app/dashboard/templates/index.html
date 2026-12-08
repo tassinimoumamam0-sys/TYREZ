@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Tableau de bord — AutoStudio{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-3xl font-bold">Mes projets</h1>
+  <a href="/projects/new" class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded font-semibold">+ Nouveau projet</a>
+</div>
+{% if not projects %}
+<div class="card p-8 text-center text-gray-400">Aucun projet. Créez-en un pour commencer.</div>
+{% else %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for p in projects %}
+  <a href="/projects/{{ p.id }}" class="card p-5 hover:border-orange-500 transition block">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-bold text-lg">{{ p.name }}</h3>
+      <span class="text-xs px-2 py-1 rounded bg-gray-800 text-gray-300">{{ p.mode }}</span>
+    </div>
+    <p class="text-sm text-gray-400">{{ p.niche or p.brand_name or '—' }}</p>
+    <p class="text-xs text-gray-500 mt-2">{{ p.created_at.strftime('%d/%m/%Y') }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

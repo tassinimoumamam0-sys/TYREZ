@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% block title %}Personnages — AutoStudio{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-3xl font-bold">Personnages</h1>
+  <a href="/projects/{{ project.id }}" class="text-sm text-orange-400">← Retour au projet</a>
+</div>
+<p class="text-gray-400 mb-6 text-sm">Drama : plusieurs personnages avec voix dédiées et dialogues alternés. Influenceur : un personnage principal persistant.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="card p-5">
+    <h3 class="font-bold mb-3">Personnages existants</h3>
+    {% if not characters %}<p class="text-gray-400 text-sm">Aucun personnage pour le moment.</p>{% endif %}
+    <ul class="space-y-3">
+      {% for c in characters %}
+      <li class="border-b border-gray-800 pb-2">
+        <div class="flex items-center justify-between">
+          <span class="font-medium">{{ c.name }} {% if c.is_lead %}<span class="text-xs text-orange-400">(principal)</span>{% endif %}</span>
+          <form method="post" action="/api/characters/{{ c.id }}/delete">
+            <button class="text-xs bg-red-600 hover:bg-red-700 px-2 py-1 rounded">Supprimer</button>
+          </form>
+        </div>
+        <div class="text-xs text-gray-400">{{ c.role }} · voix {{ c.voice_id or 'défaut' }}</div>
+        {% if c.personality %}<div class="text-xs text-gray-500">{{ c.personality }}</div>{% endif %}
+        {% if c.appearance %}<div class="text-xs text-gray-500">{{ c.appearance }}</div>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card p-5">
+    <h3 class="font-bold mb-3">Ajouter un personnage</h3>
+    <form method="post" action="/projects/{{ project.id }}/characters" class="space-y-3">
+      <input name="name" required placeholder="Nom" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+      <input name="role" placeholder="Rôle (protagoniste, antagoniste…)" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+      <textarea name="personality" placeholder="Personnalité" rows="2" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700"></textarea>
+      <textarea name="appearance" placeholder="Apparence (pour la cohérence visuelle)" rows="2" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700"></textarea>
+      <select name="voice_id" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+        {% for v in voices %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
+      </select>
+      <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_lead" value="true"> Personnage principal</label>
+      <button class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded font-semibold">Ajouter</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

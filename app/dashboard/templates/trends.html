@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Tendances — AutoStudio{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Tendances</h1>
+<button onclick="refresh()" class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded font-semibold mb-4">🔄 Analyser la niche</button>
+<div id="msg" class="text-sm text-gray-300 mb-4"></div>
+<div class="space-y-3">
+  {% for t in trends %}
+  <div class="card p-4">
+    <div class="flex items-center justify-between">
+      <h3 class="font-bold">{{ t.topic }}</h3>
+      <span class="text-xs px-2 py-1 rounded bg-gray-800">score {{ t.score }}</span>
+    </div>
+    <p class="text-sm text-gray-400 mt-1">{{ t.hook_hint }}</p>
+    <p class="text-xs text-gray-500">format: {{ t.format_hint }} · {{ t.source }}</p>
+  </div>
+  {% endfor %}
+</div>
+<script>
+async function refresh(){
+  document.getElementById('msg').textContent='Analyse en cours…';
+  const r=await fetch('/api/projects/{{ project.id }}/trends/refresh',{method:'POST'});
+  const j=await r.json();
+  document.getElementById('msg').textContent=j.ok?'OK: '+j.count+' sujets':'Erreur';
+  if(j.ok) location.reload();
+}
+</script>
+{% endblock %}

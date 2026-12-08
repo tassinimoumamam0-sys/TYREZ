@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block title %}Paramètres — AutoStudio{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Paramètres</h1>
+<form method="post" action="/projects/{{ project.id }}/settings" class="card p-6 space-y-4 max-w-2xl">
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Vidéos par jour (0 ou vide = illimité)</label>
+    <input name="videos_per_day" type="number" min="0" value="{{ settings.get('videos_per_day','0') }}" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+    <p class="text-xs text-gray-500 mt-1">Aucun plafond n'est appliqué par l'application. Les quotas gratuits des fournisseurs LLM et des réseaux sociaux restent la seule limite externe.</p>
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Durée de la vidéo (secondes, minimum 50)</label>
+    <input name="video_duration" type="number" min="50" max="600" value="{{ settings.get('video_duration','60') }}" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Horaires de publication automatique (virgule)</label>
+    <input name="schedule_hours" value="{{ settings.get('schedule_hours','9,11,14,17,20') }}" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Plateformes de publication</label>
+    {% set selected = settings.get('platforms','youtube,tiktok').split(',') %}
+    <div class="flex gap-4 text-sm">
+      <label class="flex items-center gap-2"><input type="checkbox" name="platforms" value="youtube" {% if 'youtube' in selected %}checked{% endif %}> YouTube</label>
+      <label class="flex items-center gap-2"><input type="checkbox" name="platforms" value="tiktok" {% if 'tiktok' in selected %}checked{% endif %}> TikTok</label>
+      <label class="flex items-center gap-2"><input type="checkbox" name="platforms" value="facebook" {% if 'facebook' in selected %}checked{% endif %}> Facebook</label>
+    </div>
+  </div>
+  <div>
+    <label class="block text-sm text-gray-300 mb-1">Langue</label>
+    <select name="language" class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700">
+      <option value="fr" {% if settings.get('language')=='fr' %}selected{% endif %}>Français</option>
+      <option value="en" {% if settings.get('language')=='en' %}selected{% endif %}>English</option>
+    </select>
+  </div>
+  <div class="space-y-2">
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="continuous_generation" value="true" {% if settings.get('continuous_generation','false')=='true' %}checked{% endif %}> Génération continue / en lot (illimité côté app)</label>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="auto_schedule" value="true" {% if settings.get('auto_schedule','false')=='true' %}checked{% endif %}> Publication automatique aux horaires ci-dessus</label>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="manual_validation" value="true" {% if settings.get('manual_validation','false')=='true' %}checked{% endif %}> Validation manuelle avant publication</label>
+  </div>
+  <p class="text-xs text-amber-400">Avertissement : l'application n'impose aucun plafond, mais les offres gratuites (Groq, OpenRouter, API réseaux sociaux) ont leurs propres quotas, et le rendu local consomme CPU, disque et bande passante.</p>
+  <button class="bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded font-semibold">Enregistrer</button>
+</form>
+{% endblock %}

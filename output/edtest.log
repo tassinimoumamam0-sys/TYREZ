@@ -1,0 +1,3 @@
+sous-titres whisper indisponibles: open() got an unexpected keyword argument 'metadata_errors'
+ELAPSED 115.8
+RESULT {'video_path': 'C:\\Users\\CVBJ\\Downloads\\PROJET IMMERSION\\data\\videos\\edtest\\final.mp4', 'thumbnail_path': 'C:\\Users\\CVBJ\\Downloads\\PROJET IMMERSION\\data\\videos\\edtest\\thumb.jpg', 'subtitles': [], 'duration': 50.0, 'scenes': 10, 'ok': True}

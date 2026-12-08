@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}AutoStudio{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{background:#0b1220;color:#e2e8f0}
+  .card{background:#111827;border:1px solid #1f2937;border-radius:14px}
+</style>
+</head>
+<body class="min-h-screen">
+<nav class="border-b border-gray-800 px-6 py-3 flex items-center justify-between">
+  <a href="/" class="text-xl font-bold text-orange-500">🎬 AutoStudio</a>
+  <div class="flex gap-4 text-sm">
+    {% if user %}
+      <span class="text-gray-400">{{ user.username }}</span>
+      <a href="/logout" class="text-gray-300 hover:text-white">Déconnexion</a>
+    {% else %}
+      <a href="/login" class="text-gray-300 hover:text-white">Connexion</a>
+      <a href="/register" class="text-orange-400">Inscription</a>
+    {% endif %}
+  </div>
+</nav>
+<main class="max-w-6xl mx-auto px-4 py-6">
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{% extends "base.html" %}{% block title %}{{ project.name }} — AutoStudio{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+  <h1 class="text-3xl font-bold">{{ project.name }}</h1>
+  <div class="flex gap-2">
+    <form method="post" action="/api/projects/{{ project.id }}/run" id="runForm">
+      <button class="bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded font-semibold">▶ Lancer l'automatisation</button>
+    </form>
+    <form method="post" action="/api/projects/{{ project.id }}/pause">
+      <button class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded">⏸ Pause</button>
+    </form>
+  </div>
+</div>
+<nav class="flex gap-2 mb-6 flex-wrap">
+  <a href="/projects/{{ project.id }}" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Aperçu</a>
+  <a href="/projects/{{ project.id }}/characters" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Personnages</a>
+  <a href="/projects/{{ project.id }}/life" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Vie / Arcs</a>
+  <a href="/projects/{{ project.id }}/connections" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Connexions</a>
+  <a href="/projects/{{ project.id }}/trends" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Tendances</a>
+  <a href="/projects/{{ project.id }}/avatar" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Avatar</a>
+  <a href="/projects/{{ project.id }}/calendar" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Calendrier</a>
+  <a href="/projects/{{ project.id }}/stats" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Statistiques</a>
+  <a href="/projects/{{ project.id }}/settings" class="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 text-sm">Paramètres</a>
+</nav>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+  <div class="card p-4"><div class="text-gray-400 text-sm">Mode</div><div class="text-xl font-bold">{{ project.mode }}</div></div>
+  <div class="card p-4"><div class="text-gray-400 text-sm">Niche</div><div class="text-xl font-bold">{{ project.niche or project.brand_name or '—' }}</div></div>
+  <div class="card p-4"><div class="text-gray-400 text-sm">Durée</div><div class="text-xl font-bold">{{ settings.get('video_duration','60') }} s</div></div>
+  <div class="card p-4"><div class="text-gray-400 text-sm">Vidéos</div><div class="text-xl font-bold">{{ videos|length }}</div></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+  <div class="card p-4">
+    <h3 class="font-bold mb-2">Personnages ({{ characters|length }})</h3>
+    {% if characters %}
+    <ul class="text-sm space-y-1">
+      {% for c in characters %}
+      <li><span class="font-medium">{{ c.name }}</span> <span class="text-gray-500">· {{ c.role }} · {{ c.voice_id }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="text-gray-400 text-sm">Aucun personnage — ils seront créés automatiquement.</p>{% endif %}
+    <a href="/projects/{{ project.id }}/characters" class="inline-block mt-2 text-orange-400 text-sm">Gérer les personnages →</a>
+  </div>
+  <div class="card p-4">
+    <h3 class="font-bold mb-2">Continuité de vie ({{ life_events|length }})</h3>
+    {% if life_events %}
+    <ul class="text-sm space-y-1">
+      {% for e in life_events[-4:] %}
+      <li><span class="text-gray-500">[{{ e.kind }}]</span> {{ e.title }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="text-gray-400 text-sm">Aucun événement enregistré.</p>{% endif %}
+    <a href="/projects/{{ project.id }}/life" class="inline-block mt-2 text-orange-400 text-sm">Gérer les arcs de vie →</a>
+  </div>
+</div>
+<div class="card p-4">
+  <h3 class="font-bold mb-3">Vidéos générées</h3>
+  {% if not videos %}<p class="text-gray-400 text-sm">Aucune vidéo pour l'instant.</p>{% endif %}
+  <div class="space-y-4">
+  {% for v in videos[:10] %}
+    <div class="border-b border-gray-800 pb-3">
+      <div class="flex items-center justify-between mb-2">
+        <span class="truncate font-medium">{{ v.title or 'Sans titre' }}</span>
+        <span class="text-xs px-2 py-1 rounded bg-gray-800">{{ v.status }}</span>
+      </div>
+      {% if v.video_path %}
+      <video controls preload="metadata" class="w-full max-w-sm rounded bg-black" src="/api/videos/{{ v.id }}/file"></video>
+      {% else %}
+      <p class="text-xs text-gray-500">Fichier vidéo non disponible.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</div>
+<div id="result" class="mt-4 text-sm text-gray-300"></div>
+<script>
+document.getElementById('runForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const out = document.getElementById('result');
+  out.textContent = 'Mise en file de la génération…';
+  try {
+    const r = await fetch('/api/projects/{{ project.id }}/run', {method:'POST'});
+    const j = await r.json();
+    if (!j.task_id) { out.textContent = JSON.stringify(j); return; }
+    out.textContent = 'Tâche #' + j.task_id + ' en file (durée minimale 50 s)…';
+    const poll = setInterval(async ()=>{
+      try {
+        const s = await (await fetch('/api/tasks/' + j.task_id)).json();
+        if (s.status === 'done') {
+          clearInterval(poll);
+          out.textContent = '✅ Vidéo générée — rechargement…';
+          setTimeout(()=>location.reload(), 1200);
+        } else if (s.status === 'failed') {
+          clearInterval(poll);
+          out.textContent = '❌ Échec : ' + (s.error || 'erreur inconnue');
+        } else {
+          out.textContent = 'Statut : ' + s.status + '…';
+        }
+      } catch (err) { out.textContent = 'Suivi interrompu : ' + err; clearInterval(poll); }
+    }, 4000);
+  } catch (err) { out.textContent = 'Erreur : ' + err; }
+});
+</script>
+{% endblock %}

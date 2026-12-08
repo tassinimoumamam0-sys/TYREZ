@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  autostudio:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+    restart: unless-stopped
+  # Optionnel : Postgres pour multi-clients
+  # postgres:
+  #   image: postgres:16
+  #   environment:
+  #     POSTGRES_DB: autostudio
+  #     POSTGRES_USER: autostudio
+  #     POSTGRES_PASSWORD: autostudio
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+# volumes:
+#   pgdata:
